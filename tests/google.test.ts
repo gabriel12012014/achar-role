@@ -87,6 +87,46 @@ test("preferência decide entre trilhos e ônibus nas alternativas da mesma cons
   assert.equal((await requests[1].json()).transitPreferences, undefined);
 });
 
+test("desenha as etapas da alternativa escolhida, em ordem e com as coordenadas do GeoJSON invertidas", async t => {
+  const previous = process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY;
+  t.after(() => {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY;
+    else process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY = previous;
+  });
+  const station = { lat: -23.558, lng: -46.649 };
+  const via = { lat: -23.552, lng: -46.643 };
+  const polyline = (...points: typeof origin[]) => ({
+    geoJsonLinestring: { type: "LineString", coordinates: points.map(p => [p.lng, p.lat]) },
+  });
+  const requests = respond(t, { routes: [route(6, bus), route(10,
+    { ...walk, polyline: polyline(origin, station) },
+    { ...metro, polyline: polyline(station, via, destination) },
+  )] });
+  process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY = "browser-key";
+  const trip = await googleRoute(origin, destination, "prefer", key);
+  assert.deepEqual(trip?.segments, [
+    { mode: "walk", points: [origin, station] },
+    { mode: "transit", points: [station, via, destination] },
+  ]);
+  assert.equal(requests[0].headers.get("X-Goog-Api-Key"), key);
+  assert.match(requests[0].headers.get("X-Goog-FieldMask")!, /routes\.legs\.steps\.polyline\.geoJsonLinestring/);
+  assert.equal((await requests[0].json()).polylineEncoding, "GEO_JSON_LINESTRING");
+  delete process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY;
+  await googleRoute(origin, destination, "prefer", key);
+  assert.doesNotMatch(requests[1].headers.get("X-Goog-FieldMask")!, /polyline/);
+  assert.equal((await requests[1].json()).polylineEncoding, undefined);
+});
+
+test("uma geometria incompleta preserva o itinerário sem desenhar apenas parte dele", async t => {
+  respond(t, { routes: [route(10, walk, {
+    ...metro, polyline: { geoJsonLinestring: { coordinates: [[-46.64, -23.56], [-46.65, -23.55]] } },
+  })] });
+  const trip = await googleRoute(origin, destination, "prefer", key);
+  assert.equal(trip?.segments, undefined);
+  assert.equal(trip?.minutes, 10);
+  assert.equal(trip?.legs[0].mode, "metro");
+});
+
 test("só trilhos descarta até trechos curtos de ônibus ou transporte desconhecido", async t => {
   respond(t, { routes: [
     route(15, metro, walk, bus), route(14, transit("OTHER", "15-Prata")), route(13, {}),

@@ -73,7 +73,7 @@ export function searchLocal(
   }
   const a = origin(0), b = origin(1);
   const fromA = railRoutesFrom(a), fromB = railRoutesFrom(b);
-  const ranked: { result: Result; priority: number; score: number }[] = [];
+  const ranked: { place: Destination; priority: number; score: number }[] = [];
   let available = 0;
   for (const place of places) {
     if (place.category !== category) continue;
@@ -84,12 +84,15 @@ export function searchLocal(
     available++;
     const max = Math.max(t1.minutes, t2.minutes);
     if (limit && max > limit) continue;
-    const result: Result = { place, trips: [t1, t2] };
     const priority = sort === "gap" ? Math.abs(t1.minutes - t2.minutes) : sort === "fast" ? max : 0;
-    ranked.push({ result, priority, score: score(result.trips) });
+    ranked.push({ place, priority, score: score([t1, t2]) });
   }
   ranked.sort((x,y) => x.priority - y.priority || x.score - y.score);
-  const results = ranked.slice(offset, offset + pageSize).map(item => item.result);
+  // Reutiliza as árvores de cada partida para traçar só as viagens da página.
+  // Todos os locais classificados já têm os dois trajetos disponíveis.
+  const results = ranked.slice(offset, offset + pageSize).map(({ place }): Result => ({
+    place, trips: [fromA(place, true)!, fromB(place, true)!],
+  }));
   return { origins: [a,b], source: "local", preference: "only", partial: false, results,
     available, total: ranked.length };
 }

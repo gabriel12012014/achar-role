@@ -1,5 +1,6 @@
+import type { Point, RouteSegment, Trip } from "./model";
+
 // Cliente de servidor. A chave fica fora de URLs e mensagens públicas.
-type Point = { lat: number; lng: number };
 type LatLng = { latitude: number; longitude: number };
 type Attribution = { provider: string; providerUri?: string };
 type LocationResult = {
@@ -122,10 +123,11 @@ export async function googlePlaces<T extends string>(center: Point, radius: numb
   });
 }
 
-type Mode = "metro" | "train" | "monorail" | "bus" | "other";
+type Mode = Trip["legs"][number]["mode"];
 type Step = {
   travelMode?: string;
   staticDuration?: string;
+  polyline?: { geoJsonLinestring?: { coordinates?: [number, number][] } };
   transitDetails?: {
     transitLine?: { name?: string; nameShort?: string; color?: string; vehicle?: { type?: string } };
     stopDetails?: {
@@ -137,11 +139,6 @@ type Step = {
   };
 };
 type Route = { duration?: string; legs?: { steps?: Step[] }[] };
-type Trip = {
-  minutes: number;
-  walkMinutes: number;
-  legs: { mode: Mode; line: string; color: string; from: string; to: string; minutes: number }[];
-};
 
 function modeFor(vehicle: string, name: string): Mode {
   if (["BUS", "INTERCITY_BUS", "TROLLEYBUS", "SHARE_TAXI"].includes(vehicle)) return "bus";
@@ -170,10 +167,19 @@ function parseRoute(route: Route, start: number): Trip | null {
   const duration = seconds(route.duration);
   if (!duration || !steps?.length) return null;
   const legs: Trip["legs"] = [];
+  const segments: RouteSegment[] = [];
   let walking = 0;
   let elapsed = 0;
 
   for (const step of steps) {
+    const path = step.polyline?.geoJsonLinestring?.coordinates;
+    if (Array.isArray(path) && path.length >= 2 && path.every(p => Array.isArray(p)
+      && Number.isFinite(p[0]) && Math.abs(p[0]) <= 180 && Number.isFinite(p[1]) && Math.abs(p[1]) <= 90)) {
+      segments.push({
+        mode: step.travelMode === "WALK" ? "walk" : "transit",
+        points: path.map(([lng, lat]) => ({ lat, lng })),
+      });
+    }
     const time = seconds(step.staticDuration);
     if (step.travelMode === "WALK") {
       walking += time;
@@ -208,6 +214,8 @@ function parseRoute(route: Route, start: number): Trip | null {
     minutes: Math.ceil(Math.max(duration, elapsed) / 60),
     walkMinutes: Math.round(walking / 60),
     legs,
+    // Se faltar o desenho de uma etapa, preserve os tempos sem exibir uma rota incompleta.
+    ...(segments.length === steps.length && { segments }),
   };
 }
 
@@ -221,13 +229,16 @@ export async function googleRoute(
   from: Point, to: Point, preference: "prefer" | "only" | "any", key: string,
 ): Promise<Trip | null> {
   const start = Date.now();
+  const withMap = !!process.env.NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY?.trim();
   const data = await request<{ routes?: Route[] }>(
     "https://routes.googleapis.com/directions/v2:computeRoutes", key,
-    "routes.duration,routes.legs.steps.travelMode,routes.legs.steps.staticDuration,routes.legs.steps.transitDetails",
+    "routes.duration,routes.legs.steps.travelMode,routes.legs.steps.staticDuration,routes.legs.steps.transitDetails" +
+      (withMap ? ",routes.legs.steps.polyline.geoJsonLinestring" : ""),
     {
       origin: { location: { latLng: coordinates(from) } },
       destination: { location: { latLng: coordinates(to) } },
       travelMode: "TRANSIT",
+      ...(withMap && { polylineEncoding: "GEO_JSON_LINESTRING" }),
       languageCode: "pt-BR",
       computeAlternativeRoutes: true,
       ...(preference !== "any" && { transitPreferences: { allowedTravelModes: ["RAIL"] } }),

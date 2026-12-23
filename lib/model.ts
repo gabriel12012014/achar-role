@@ -12,6 +12,7 @@ export const categories = {
 export type Category = keyof typeof categories;
 export type Preference = "only" | "prefer" | "any";
 export type Point = { lat: number; lng: number };
+export type RouteSegment = { mode: "walk" | "transit"; points: Point[] };
 export type Origin = Point & { name: string };
 export type Destination = Origin & {
   address: string;
@@ -23,6 +24,7 @@ export type Destination = Origin & {
 export type Trip = {
   minutes: number;
   walkMinutes: number;
+  segments?: RouteSegment[];
   legs: {
     line: string;
     mode: "metro" | "monorail" | "train" | "bus" | "other";

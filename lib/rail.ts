@@ -1,12 +1,5 @@
-import type { Origin as Station, Point } from "./model";
+import type { Origin as Station, Point, RouteSegment, Trip } from "./model";
 import { services, type Service } from "./rail-data";
-
-type Leg = Pick<Service, "line" | "color" | "mode"> & {
-  from: string;
-  to: string;
-  minutes: number;
-};
-type Trip = { minutes: number; walkMinutes: number; legs: Leg[] };
 
 // Quilômetros por grau na latitude aproximada de São Paulo, 23,5° S.
 const LAT_KM = 111.2;
@@ -86,7 +79,7 @@ platforms.forEach((platform, id) => {
   }
 });
 
-export function railRoutesFrom({ lat, lng }: Point): (to: Point) => Trip | null {
+export function railRoutesFrom({ lat, lng }: Point): (to: Point, withSegments?: boolean) => Trip | null {
   // Dijkstra com múltiplas origens considera todas as estações acessíveis.
   // A árvore de caminhos é calculada uma vez por pessoa nesta busca.
   const from = { lat, lng };
@@ -116,7 +109,7 @@ export function railRoutesFrom({ lat, lng }: Point): (to: Point) => Trip | null 
     }
   }
 
-  return to => {
+  return (to, withSegments = false) => {
     const candidates = nearbyPlatforms.get(cell(to));
     if (!candidates) return null;
     let best = walk(from, to);
@@ -137,8 +130,11 @@ export function railRoutesFrom({ lat, lng }: Point): (to: Point) => Trip | null 
       }
     }
     if (!accessible || !Number.isFinite(best)) return null;
-    if (finish < 0) return { minutes: best, walkMinutes: best, legs: [] };
-    return itinerary(finish, exitMinutes, previous, costs);
+    const trip: Trip = finish < 0
+      ? { minutes: best, walkMinutes: best, legs: [] }
+      : itinerary(finish, exitMinutes, previous, costs);
+    if (withSegments) trip.segments = routeSegments(from, to, finish, previous);
+    return trip;
   };
 }
 
@@ -146,10 +142,40 @@ export function railRoute(from: Point, to: Point): Trip | null {
   return railRoutesFrom(from)(to);
 }
 
+function coordinates({ lat, lng }: Point): Point {
+  return { lat, lng };
+}
+
+function routeSegments(from: Point, to: Point, finish: number, previous: Int16Array) {
+  const path: Platform[] = [];
+  for (let id = finish; id >= 0; id = previous[id]) path.push(platforms[id]);
+  path.reverse();
+
+  const segments: RouteSegment[] = [];
+  function addWalk(a: Point, b: Point) {
+    if (a.lat === b.lat && a.lng === b.lng) return;
+    segments.push({ mode: "walk", points: [coordinates(a), coordinates(b)] });
+  }
+
+  let last = from;
+  for (let i = 0; i < path.length;) {
+    const first = path[i];
+    addWalk(last, first);
+    const points: Point[] = [];
+    while (path[i]?.service === first.service) {
+      last = path[i++];
+      points.push(coordinates(last));
+    }
+    if (points.length > 1) segments.push({ mode: "transit", points });
+  }
+  addWalk(last, to);
+  return segments;
+}
+
 function itinerary(finish: number, exitMinutes: number, previous: Int16Array, costs: number[]): Trip {
   // Agrupa as paradas seguidas no mesmo serviço. A espera entra no tempo
   // de cada trecho e as caminhadas incluem acesso, baldeações e saída.
-  const legs: Leg[] = [];
+  const legs: Trip["legs"] = [];
   let walkMinutes = exitMinutes;
   let end = finish;
   while (end >= 0) {

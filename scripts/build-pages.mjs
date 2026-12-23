@@ -11,6 +11,8 @@ execFileSync(process.execPath, [require.resolve("next/dist/bin/next"), "build"],
     NEXT_PUBLIC_PAGES: "true",
     NEXT_PUBLIC_BASE_PATH: basePath,
     GOOGLE_MAPS_API_KEY: "",
+    NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY: "",
+    NEXT_PUBLIC_GOOGLE_MAP_ID: "",
   },
 });
 
@@ -19,6 +21,7 @@ copyFileSync("data/ruas.json.gz", "out/ruas.json.gz");
 writeFileSync("out/.nojekyll", "");
 const notices = [
   "@fontsource-variable/manrope/LICENSE", "@fontsource-variable/plus-jakarta-sans/LICENSE",
-  "lucide-react/LICENSE", "next/license.md", "react/LICENSE", "react-dom/LICENSE", "scheduler/LICENSE",
+  "leaflet/LICENSE", "@googlemaps/js-api-loader/LICENSE", "lucide-react/LICENSE",
+  "next/license.md", "react/LICENSE", "react-dom/LICENSE", "scheduler/LICENSE",
 ].map(file => file + "\n\n" + readFileSync("node_modules/" + file, "utf8"));
 writeFileSync("out/THIRD-PARTY-NOTICES.txt", notices.join("\n\n"));

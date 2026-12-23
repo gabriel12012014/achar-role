@@ -62,7 +62,7 @@ export default function Planner({ google, suggestions, catalogDate, catalogSize 
       if ("error" in data) { setError(data); return; }
       setResponse(data);
       window.scrollTo(0, 0);
-      requestAnimationFrame(() => document.getElementById("result-title")?.focus({ preventScroll: true }));
+      requestAnimationFrame(() => (document.getElementById("route-map") ?? document.getElementById("result-title"))?.focus({ preventScroll: true }));
     } catch {
       setError({ error: "Não foi possível carregar os dados da busca. Confira a conexão e tente de novo." });
     } finally {
@@ -146,11 +146,13 @@ export default function Planner({ google, suggestions, catalogDate, catalogSize 
           <h3>2. Escolham o rolê</h3>
           <p>Comparamos as viagens até cada lugar da categoria. Damos prioridade a trajetos curtos para os dois, com pouca diferença de tempo e menos caminhada.</p>
           <h3>3. Confiram os trajetos</h3>
+          {!google && <p>O mapa mostra os dois caminhos até a primeira sugestão. Toquem em uma pessoa na legenda para ver só o trajeto dela. Usem as setas para mudar o destino ou “Ver opções” para abrir a lista. As linhas tracejadas ligam o início e o fim de cada caminhada em linha reta.</p>}
           <p>{google ? "Os endereços e trajetos são consultados no Google Maps para saída agora. Comparamos até cinco locais e indicamos se o percurso inclui ônibus." :
             "Estimamos a partida pelo trecho da rua. Incluímos caminhadas, baldeações e esperas médias. O modo local cobre até 2,5 km em linha reta de cada ponto à estação e não considera ônibus nem horários em tempo real."} Caminhadas curtas podem ser mais rápidas que o embarque. Confira o caminho no Maps antes de sair.</p>
           {staticPages && <p className="credits">A busca roda neste navegador. Se você abrir um trajeto no Google Maps, ele receberá as coordenadas de partida e destino.</p>}
           {!google && <p className="credits">Catálogo de {catalogSize.toLocaleString("pt-BR")} lugares, atualizado em {catalogDate}. Os nomes abrem o mapa do local. A cobertura depende do cadastro dos <a href="https://www.openstreetmap.org/copyright/pt-BR" target="_blank" rel="noreferrer">colaboradores do OpenStreetMap</a>. <a href={basePath + "/locais-osm.json.gz"} download>Baixar base ODbL (JSON compactado)</a>.</p>}
-          <p className="credits">Estações e ruas adaptadas do <a href="https://geosampa.prefeitura.sp.gov.br/" target="_blank" rel="noreferrer">GeoSampa • Prefeitura de São Paulo</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>).</p>
+          {!google && <p className="credits">O navegador solicita ao OpenStreetMap as imagens da região visível no mapa, sem enviar os endereços digitados.</p>}
+          <p className="credits">Estações, traçados e ruas adaptados do <a href="https://geosampa.prefeitura.sp.gov.br/" target="_blank" rel="noreferrer">GeoSampa • Prefeitura de São Paulo</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pt-br" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>).</p>
         </> : <>
           <h3>Transporte público</h3>
           {google ? <select aria-label="Transporte público" value={mode} onChange={e => setMode(e.target.value as Preference)}>

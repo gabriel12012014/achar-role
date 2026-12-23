@@ -26,6 +26,12 @@ test("a busca portátil usa apenas o catálogo e a localização fornecidos", ()
   const result = searchLocal(query, [cafe], stationFor);
   assert.equal(result.total, 1);
   assert.deepEqual(result.results[0].place, cafe);
+  const [byRail, onFoot] = result.results[0].trips;
+  assert.ok(byRail.segments?.some(s => s.mode === "transit"));
+  const { lat, lng } = result.origins[1];
+  const destination = { lat: cafe.lat, lng: cafe.lng };
+  assert.deepEqual(byRail.segments?.at(-1)?.points.at(-1), destination);
+  assert.deepEqual(onFoot.segments, [{ mode: "walk", points: [{ lat, lng }, destination] }]);
   assert.equal(searchLocal(query, [], stationFor).total, 0);
   const invalid = { ...query, addresses: ["Sé", "São Paulo"] };
   assert.throws(() => searchLocal(invalid, [cafe], stationFor),

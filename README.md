@@ -4,6 +4,14 @@
 
 Escolha duas partidas em São Paulo e o tipo de lugar que vocês querem visitar. O app compara o tempo de viagem das duas pessoas até shoppings, parques, cafés, restaurantes, bares, cinemas, museus ou praças. No modo local, **Ver mais lugares** mostra mais cinco opções por vez. O limite de tempo e a ordenação se aplicam à lista inteira.
 
+## Mapa dos trajetos
+
+Após a busca, o mapa ocupa a tela e desenha os dois trajetos até a primeira sugestão. A pessoa 1 sai do marcador roxo e a pessoa 2 do laranja. A estrela indica o encontro. A animação dura cerca de 3,4 segundos para os dois percursos, independentemente do tempo de viagem. Com a preferência de movimento reduzido do sistema, os trajetos aparecem completos de imediato.
+
+Use **Rever rotas** para repetir a animação. Toque em uma pessoa na legenda para ver só o trajeto dela e toque de novo para ver os dois. As setas alternam entre os lugares. **Ver opções** leva à lista, onde **Ver trajetos** mostra as linhas, baldeações e tempos. Selecione **Ver no mapa** para voltar ao mapa e acompanhar o desenho até o lugar escolhido.
+
+No modo local, o [Leaflet](https://leafletjs.com/) desenha os [traçados aproximados dos trilhos](docs/trilhos.md#traçado-no-mapa) sobre o mapa do OpenStreetMap. O tracejado liga as pontas das caminhadas em linha reta. Confira ruas e travessias antes de sair. O navegador pede ao [serviço de mapas do OpenStreetMap](https://operations.osmfoundation.org/policies/tiles/) as imagens da região visível, sem enviar os textos das partidas. A lista e os itinerários continuam disponíveis se o mapa de fundo falhar.
+
 ## Site no GitHub Pages
 
 O [fluxo de publicação](.github/workflows/pages.yml) testa e publica a pasta `out/` a cada envio para `main`. A origem do Pages em **Settings → Pages** é **GitHub Actions**. O fluxo também pode ser iniciado manualmente na aba **Actions**. Ele obtém o caminho do site da configuração do Pages.
@@ -40,6 +48,7 @@ Para atualizar o site, inclua a nova versão de `public/locais-osm.json.gz` no c
 1. Para testes, obtenha uma [Maps Demo Key](https://developers.google.com/maps/demo-key?hl=pt-br). Para uso em produção, configure as APIs Geocoding v4, Places (New) e Routes com faturamento e cotas adequadas ao seu projeto.
 2. Crie `.env.local` com base em [.env.example](.env.example), preencha `GOOGLE_MAPS_API_KEY` e reinicie o servidor. O valor fica no servidor. Para voltar ao modo local, deixe a variável vazia e reinicie.
 3. A configuração de viagem permite priorizar trilhos, usar só trilhos com caminhada ou permitir todo transporte público. O Google pode sugerir ônibus mesmo ao [priorizar trilhos](https://developers.google.com/maps/documentation/routes/transit-route?hl=pt-br). Em **Só trilhos**, o app verifica as etapas e descarta alternativas com ônibus e meios desconhecidos.
+4. Para exibir [rotas do Google no mapa](https://developers.google.com/maps/documentation/routes/policies), habilite a Maps JavaScript API e defina `NEXT_PUBLIC_GOOGLE_MAPS_BROWSER_KEY` antes do build. Use uma [chave separada, restrita à API e aos domínios do app](https://developers.google.com/maps/api-security-best-practices). Para produção, defina também `NEXT_PUBLIC_GOOGLE_MAP_ID` com seu [ID de mapa JavaScript](https://developers.google.com/maps/documentation/javascript/advanced-markers/start). O app usa `DEMO_MAP_ID` em testes. Sem a chave de navegador, o modo Google continua exibindo os itinerários e os links externos.
 
 As partidas reconhecidas como estações usam a base local. Cada endereço restante gera uma consulta de geocodificação. O servidor faz uma busca por categoria com [Nearby Search](https://developers.google.com/maps/documentation/places/web-service/nearby-search?hl=pt-br) na região do ponto médio, estima quais dos até 20 locais valem comparar e consulta no máximo cinco destinos para cada pessoa. São até dez chamadas de Compute Routes por busca, com saída imediata. Apenas os tempos obtidos do Google entram na lista final desse modo. Confira a [tabela de preços](https://developers.google.com/maps/billing-and-pricing/pricing?hl=pt-br) e limite as cotas antes de expor o serviço à internet.
 
