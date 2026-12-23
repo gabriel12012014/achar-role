@@ -1,0 +1,13 @@
+.next/
+out/
+public/*.tmp
+node_modules/
+.npm-cache/
+.preview/
+.env*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+__pycache__/

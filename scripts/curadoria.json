@@ -1,0 +1,485 @@
+{
+  "labels": {
+    "node/9397665866": {
+      "name": "Pátio Metrô São Bento",
+      "address": "Largo São Bento, 109 - Centro"
+    },
+    "node/13605432711": {
+      "name": "Shopping Cidade São Paulo",
+      "address": "Avenida Paulista, 1230 - Bela Vista"
+    },
+    "node/13605431069": {
+      "name": "Shopping Pátio Paulista",
+      "address": "Rua Treze de Maio, 1947 - Bela Vista"
+    },
+    "relation/7787959": {
+      "name": "Shopping Center 3",
+      "address": "Avenida Paulista, 2064 - Cerqueira César"
+    },
+    "relation/19749086": {
+      "name": "Shopping Frei Caneca",
+      "address": "Rua Frei Caneca, 569 - Consolação"
+    },
+    "way/420920881": {
+      "name": "Shopping Pátio Higienópolis",
+      "address": "Avenida Higienópolis, 618 - Higienópolis"
+    },
+    "way/155185740": {
+      "name": "Shopping Metrô Itaquera",
+      "address": "Avenida José Pinheiro Borges, s/n - Itaquera"
+    },
+    "way/17925935": {
+      "name": "Shopping Metrô Tatuapé",
+      "address": "Rua Domingos Agostim, 91 - Tatuapé"
+    },
+    "way/124518853": {
+      "name": "Shopping Metrô Boulevard Tatuapé",
+      "address": "Rua Gonçalves Crespo, 78 - Tatuapé"
+    },
+    "way/30444705": {
+      "name": "Central Plaza Shopping",
+      "address": "Avenida Doutor Francisco Mesquita, 1000 - Vila Prudente"
+    },
+    "way/236296034": {
+      "name": "Mooca Plaza Shopping",
+      "address": "Rua Capitão Pacheco e Chaves, 313 - Mooca"
+    },
+    "way/994947062": {
+      "name": "Mateo Bei Shopping",
+      "address": "Avenida Mateo Bei, 2541 - São Mateus"
+    },
+    "way/17448129": {
+      "name": "Shopping Center Norte",
+      "address": "Travessa Casalbuono, 120 - Vila Guilherme"
+    },
+    "way/158597790": {
+      "name": "Shopping Metrô Tucuruvi",
+      "address": "Avenida Doutor Antônio Maria Laet, 566 - Tucuruvi"
+    },
+    "way/719105499": {
+      "name": "Santana Shopping",
+      "address": "Rua Voluntários da Pátria, 2180 - Santana"
+    },
+    "way/231141419": {
+      "name": "Shopping West Plaza",
+      "address": "Avenida Francisco Matarazzo, s/n - Água Branca"
+    },
+    "way/28478266": {
+      "name": "Bourbon Shopping São Paulo",
+      "address": "Rua Palestra Itália, 500 - Vila Pompeia"
+    },
+    "way/152635636": {
+      "name": "Tietê Plaza Shopping",
+      "address": "Avenida Raimundo Pereira de Magalhães, 1465 - Jardim Íris"
+    },
+    "way/39051495": {
+      "name": "Shopping Eldorado",
+      "address": "Avenida Rebouças, 3970 - Pinheiros"
+    },
+    "way/96124441": {
+      "name": "Shopping Iguatemi São Paulo",
+      "address": "Avenida Brigadeiro Faria Lima, 2232 - Jardim Paulistano"
+    },
+    "way/172413602": {
+      "name": "Shopping JK Iguatemi",
+      "address": "Avenida Presidente Juscelino Kubitschek, 2401 - Vila Olímpia"
+    },
+    "way/96481999": {
+      "name": "Shopping Vila Olímpia",
+      "address": "Rua Olimpíadas, 360 - Vila Olímpia"
+    },
+    "way/123814341": {
+      "name": "MorumbiShopping",
+      "address": "Avenida Roque Petroni Júnior, 1089 - Vila Cordeiro"
+    },
+    "way/689962250": {
+      "name": "Shopping Parque da Cidade",
+      "address": "Avenida das Nações Unidas, 14401 - Chácara Santo Antônio"
+    },
+    "way/126139375": {
+      "name": "Shopping Ibirapuera",
+      "address": "Avenida Ibirapuera, 3103 - Moema"
+    },
+    "way/432816770": {
+      "name": "Shopping Metrô Santa Cruz",
+      "address": "Rua Domingos de Morais, 2564 - Vila Mariana"
+    },
+    "way/250608857": {
+      "name": "Mais Shopping",
+      "address": "Rua Amador Bueno, 229 - Santo Amaro"
+    },
+    "way/96097823": {
+      "name": "Shopping SP Market",
+      "address": "Avenida das Nações Unidas, 22540 - Jurubatuba"
+    },
+    "relation/16822937": {
+      "name": "Parque Augusta",
+      "address": "Rua Augusta, 344 - Consolação"
+    },
+    "relation/7398292": {
+      "name": "Parque Trianon",
+      "address": "Rua Peixoto Gomide, 949 - Cerqueira César"
+    },
+    "way/231110975": {
+      "name": "Jardim da Luz",
+      "address": "Rua Ribeiro de Lima, 99 - Bom Retiro"
+    },
+    "way/329322171": {
+      "name": "Parque da Juventude",
+      "address": "Avenida Cruzeiro do Sul, 2630 - Santana"
+    },
+    "way/231159197": {
+      "name": "Parque da Água Branca",
+      "address": "Avenida Francisco Matarazzo, 455 - Barra Funda"
+    },
+    "way/75604812": {
+      "name": "Parque Buenos Aires",
+      "address": "Avenida Angélica, altura do 1500 - Higienópolis"
+    },
+    "way/23268044": {
+      "name": "Parque Villa-Lobos",
+      "address": "Avenida Professor Fonseca Rodrigues, 2001 - Alto de Pinheiros"
+    },
+    "way/51388366": {
+      "name": "Parque do Povo",
+      "address": "Avenida Henrique Chamma, 420 - Itaim Bibi"
+    },
+    "way/125450993": {
+      "name": "Parque Ibirapuera",
+      "address": "Avenida Pedro Álvares Cabral, s/n - Vila Mariana"
+    },
+    "way/39081418": {
+      "name": "Parque da Aclimação",
+      "address": "Rua Muniz de Souza, 1119 - Aclimação"
+    },
+    "relation/10301123": {
+      "name": "Parque da Independência",
+      "address": "Avenida Nazaré, s/n - Ipiranga"
+    },
+    "way/186523219": {
+      "name": "Parque Estadual do Belém",
+      "address": "Avenida Celso Garcia, 2231 - Belém"
+    },
+    "way/16150374": {
+      "name": "Parque do Piqueri",
+      "address": "Rua Tuiuti, 515 - Tatuapé"
+    },
+    "relation/7100674": {
+      "name": "Parque Ecológico de Vila Prudente",
+      "address": "Rua João Pedro Lecor, s/n - Vila Prudente"
+    },
+    "way/473426955": {
+      "name": "Parque Linear Ribeirão Oratório",
+      "address": "Rua Plínio Dionísio de Freitas, 280 - Jardim São Roberto"
+    },
+    "way/1370081491": {
+      "name": "MASP",
+      "address": "Avenida Paulista, 1578 - Bela Vista"
+    },
+    "way/301601819": {
+      "name": "Casa das Rosas",
+      "address": "Avenida Paulista, 37 - Bela Vista"
+    },
+    "way/315938639": {
+      "name": "IMS Paulista",
+      "address": "Avenida Paulista, 2424 - Consolação"
+    },
+    "way/231110974": {
+      "name": "Pinacoteca de São Paulo",
+      "address": "Praça da Luz, 2 - Luz"
+    },
+    "way/191591082": {
+      "name": "Museu da Língua Portuguesa",
+      "address": "Praça da Luz, s/n - Luz"
+    },
+    "node/11215814105": {
+      "name": "Memorial da Resistência de São Paulo",
+      "address": "Largo General Osório, 66 - Santa Ifigênia"
+    },
+    "way/104410401": {
+      "name": "Museu de Arte Sacra de São Paulo",
+      "address": "Avenida Tiradentes, 676 - Luz"
+    },
+    "way/75604816": {
+      "name": "Museu Catavento",
+      "address": "Praça Cívica Ulisses Guimarães, s/n - Brás"
+    },
+    "way/439765243": {
+      "name": "Museu da Imigração",
+      "address": "Rua Visconde de Parnaíba, 1316 - Mooca"
+    },
+    "way/1150554873": {
+      "name": "Museu Histórico da Imigração Japonesa no Brasil",
+      "address": "Rua São Joaquim, 381 - Liberdade"
+    },
+    "way/428901231": {
+      "name": "Museu Lasar Segall",
+      "address": "Rua Berta, 111 - Vila Mariana"
+    },
+    "way/125450972": {
+      "name": "MAC USP",
+      "address": "Avenida Pedro Álvares Cabral, 1301 - Ibirapuera"
+    },
+    "way/166784137": {
+      "name": "Museu do Ipiranga",
+      "address": "Rua dos Patriotas, 100 - Ipiranga"
+    },
+    "relation/4466370": {
+      "name": "Memorial da América Latina",
+      "address": "Avenida Auro Soares de Moura Andrade, 664 - Barra Funda"
+    },
+    "node/1770102280": {
+      "name": "Museu do Futebol",
+      "address": "Praça Charles Miller, s/n - Pacaembu"
+    },
+    "node/2682845231": {
+      "name": "Cinesala",
+      "address": "Rua Fradique Coutinho, 361 - Pinheiros"
+    },
+    "way/1223669040": {
+      "name": "CineSesc",
+      "address": "Rua Augusta, 2075 - Cerqueira César"
+    },
+    "node/3653382446": {
+      "name": "Cine Belas Artes",
+      "address": "Rua da Consolação, 2423 - Consolação"
+    },
+    "node/2637741085": {
+      "name": "Espaço Petrobras de Cinema",
+      "address": "Rua Augusta, 1475 - Consolação"
+    },
+    "node/2637738326": {
+      "name": "Reserva Cultural",
+      "address": "Avenida Paulista, 900 - Bela Vista"
+    },
+    "node/7179057685": {
+      "name": "Belas Artes Frei Caneca",
+      "address": "Rua Frei Caneca, 569 - Consolação"
+    },
+    "node/3875034675": {
+      "name": "Cinemark Metrô Tucuruvi",
+      "address": "Avenida Doutor Antônio Maria Laet, 566 - Tucuruvi"
+    },
+    "node/9717848283": {
+      "name": "Cinemark Metrô Tatuapé",
+      "address": "Rua Domingos Agostim, 91 - Tatuapé"
+    },
+    "node/11809589915": {
+      "name": "Cinemark Mooca Plaza",
+      "address": "Rua Capitão Pacheco e Chaves, 313 - Mooca"
+    },
+    "node/13357711220": {
+      "name": "Cinépolis Metrô Itaquera",
+      "address": "Avenida José Pinheiro Borges, s/n - Itaquera"
+    },
+    "node/12986775920": {
+      "name": "Cinépolis JK Iguatemi",
+      "address": "Avenida Presidente Juscelino Kubitschek, 2401 - Vila Olímpia"
+    },
+    "node/9456374063": {
+      "name": "Cinépolis Mais Shopping",
+      "address": "Rua Amador Bueno, 229 - Santo Amaro"
+    },
+    "way/96097803": {
+      "name": "Cinemark SP Market",
+      "address": "Avenida das Nações Unidas, 22540 - Jurubatuba"
+    },
+    "node/6357420310": {
+      "name": "89ºC Coffee Station",
+      "address": "Praça da Liberdade, 169 - Liberdade"
+    },
+    "node/12861495178": {
+      "name": "Café Floresta",
+      "address": "Avenida Ipiranga, 200, loja 21 - República"
+    },
+    "node/1846130661": {
+      "name": "Urbe Café Bar",
+      "address": "Rua Antônio Carlos, 404 - Consolação"
+    },
+    "node/9848263544": {
+      "name": "Café do Sesc Avenida Paulista",
+      "address": "Avenida Paulista, 119 - Bela Vista"
+    },
+    "way/1169949480": {
+      "name": "Santo Grão Oscar Freire",
+      "address": "Rua Oscar Freire, 413 - Jardins"
+    },
+    "node/2380731344": {
+      "name": "Coffee Lab",
+      "address": "Rua Fradique Coutinho, 1340 - Vila Madalena"
+    },
+    "node/7605997659": {
+      "name": "Botanikafé Pinheiros",
+      "address": "Rua Padre Garcia Velho, 56 - Pinheiros"
+    },
+    "node/11412057269": {
+      "name": "Pato Rei Berrini",
+      "address": "Avenida Engenheiro Luís Carlos Berrini, 1127 - Brooklin"
+    },
+    "node/13362751763": {
+      "name": "Go Coffee Vila Olímpia",
+      "address": "Rua do Rocio, 351 - Vila Olímpia"
+    },
+    "node/5282894227": {
+      "name": "Café do Ponto",
+      "address": "Avenida Adolfo Pinheiro, 1010 - Santo Amaro"
+    },
+    "way/1493711940": {
+      "name": "KZA Restaurante e Cafeteria",
+      "address": "Rua Itapura, 496 - Tatuapé"
+    },
+    "node/14355308546": {
+      "name": "1908 Coffee Station",
+      "address": "Avenida Paulista, 1230 - Bela Vista"
+    },
+    "way/1271254778": {
+      "name": "A Casa do Porco",
+      "address": "Rua Araújo, 124 - República"
+    },
+    "node/3719540061": {
+      "name": "Famiglia Mancini",
+      "address": "Rua Avanhandava, 81 - Bela Vista"
+    },
+    "way/1409290025": {
+      "name": "Mestiço",
+      "address": "Rua Fernando de Albuquerque, 277 - Consolação"
+    },
+    "node/4398192524": {
+      "name": "Lamen Kazu",
+      "address": "Rua Tomás Gonzaga, 51 - Liberdade"
+    },
+    "way/1084458726": {
+      "name": "Restaurante Halim",
+      "address": "Rua Doutor Rafael de Barros, 56 - Paraíso"
+    },
+    "node/4367774791": {
+      "name": "Maní",
+      "address": "Rua Joaquim Antunes, 210 - Jardim Paulistano"
+    },
+    "node/12861662077": {
+      "name": "Tamashii Lamen",
+      "address": "Rua Mourato Coelho, 53 - Pinheiros"
+    },
+    "way/1095423381": {
+      "name": "Rong He Moema",
+      "address": "Avenida Ibirapuera, 2339 - Moema"
+    },
+    "node/4398050031": {
+      "name": "Sukiya Santana",
+      "address": "Rua Voluntários da Pátria, 2353 - Santana"
+    },
+    "way/1504270062": {
+      "name": "Sukiya Saúde",
+      "address": "Avenida Jabaquara, 1863 - Saúde"
+    },
+    "way/1479054148": {
+      "name": "Sukiya Butantã",
+      "address": "Avenida Vital Brasil, 1108 - Butantã"
+    },
+    "way/714573730": {
+      "name": "Gojira Sushi Bar",
+      "address": "Avenida Professor Luiz Ignácio Anhaia Mello, 2000 - Vila Prudente"
+    },
+    "node/4320291031": {
+      "name": "Casa do Pastel",
+      "address": "Rua Tuiuti, 1807 - Tatuapé"
+    },
+    "way/1039065798": {
+      "name": "Pizzaria Amazonas",
+      "address": "Avenida Sapopemba, 6734 - Vila Primavera"
+    },
+    "node/3577220872": {
+      "name": "Grill 2000",
+      "address": "Avenida Sapopemba, 13913 - São Mateus"
+    },
+    "node/2098302406": {
+      "name": "Bar Brahma",
+      "address": "Avenida São João, 665 - República"
+    },
+    "node/4528920989": {
+      "name": "Bar da Dona Onça",
+      "address": "Avenida Ipiranga, 200 - República"
+    },
+    "node/5221741616": {
+      "name": "Bar do Léo",
+      "address": "Rua Aurora, 100 - Santa Ifigênia"
+    },
+    "node/4945788534": {
+      "name": "Eu Tu Eles Bar",
+      "address": "Alameda Joaquim Eugênio de Lima, 612 - Jardim Paulista"
+    },
+    "node/7004330307": {
+      "name": "Bar Astor",
+      "address": "Rua Delfina, 163 - Vila Madalena"
+    },
+    "way/1180734344": {
+      "name": "Pirajá Faria Lima",
+      "address": "Avenida Brigadeiro Faria Lima, 64 - Pinheiros"
+    },
+    "node/1738042648": {
+      "name": "Bar Original",
+      "address": "Rua Graúna, 137 - Moema"
+    },
+    "way/1101494391": {
+      "name": "Bar do Juarez Moema",
+      "address": "Avenida Jurema, 332 - Moema"
+    },
+    "way/1209866612": {
+      "name": "Famoso Bar do Justo",
+      "address": "Rua Alferes Magalhães, 43 - Santana"
+    },
+    "node/12120316848": {
+      "name": "Boteco Mondego",
+      "address": "Rua Barão de Tatuí, 167 - Vila Buarque"
+    },
+    "node/6915827330": {
+      "name": "República Bar e Gastronomia",
+      "address": "Rua Visconde de Itaboraí, 233 - Tatuapé"
+    },
+    "node/11617126629": {
+      "name": "Bar do Frango",
+      "address": "Avenida São Lucas, 479 - Parque São Lucas"
+    },
+    "relation/9934465": {
+      "name": "Boteco do Vinni",
+      "address": "Avenida do Oratório, 2644 - Vila Paulo Silas"
+    }
+  },
+  "extra": [
+    {
+      "name": "Cinemark Metrô Santa Cruz",
+      "category": "movie_theater",
+      "address": "Rua Domingos de Morais, 2564 - Vila Mariana",
+      "lat": -23.59907,
+      "lng": -46.63719
+    },
+    {
+      "name": "Cinemark Cidade São Paulo",
+      "category": "movie_theater",
+      "address": "Avenida Paulista, 1230 - Bela Vista",
+      "lat": -23.56358,
+      "lng": -46.65279
+    },
+    {
+      "name": "Cinemark Center Norte",
+      "category": "movie_theater",
+      "address": "Travessa Casalbuono, 120 - Vila Guilherme",
+      "lat": -23.51575,
+      "lng": -46.61862
+    },
+    {
+      "name": "Cinemark Central Plaza",
+      "category": "movie_theater",
+      "address": "Avenida Doutor Francisco Mesquita, 1000 - Vila Prudente",
+      "lat": -23.59365,
+      "lng": -46.58561
+    },
+    {
+      "name": "Casa Bauducco Metrô Tucuruvi",
+      "category": "cafe",
+      "address": "Avenida Doutor Antônio Maria Laet, 566 - Tucuruvi",
+      "lat": -23.47962,
+      "lng": -46.60241
+    }
+  ]
+}

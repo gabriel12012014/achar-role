@@ -1,0 +1,9 @@
+# Ilustração do Achar Rolê
+
+O arquivo `public/sao-paulo.png` foi gerado com a ferramenta integrada ImageGen, em fundo transparente.
+
+## Prompt
+
+Use case: illustration-story
+Asset type: transparent, wide landscape cutout hero artwork, approximately 2.1:1 width to height, for a São Paulo public transit meetup app.
+Draw a charming, sophisticated modern editorial illustration of São Paulo, Brazil, built as a single compact panoramic skyline vignette. In the foreground a beautifully stylized São Paulo metro train with a bright purple lower stripe, cream white body, large dark indigo windshield, gleaming headlights, approaches toward the viewer and to the LEFT. Three cars curve away toward the far right in three-quarter view on a gently curving lavender elevated concrete viaduct. On the left the unmistakable MASP museum with bright coral red pillars and suspended long glass exhibit box. Behind them the sinuous Edifício Copan with stacked wavy horizontal stripes, a spired São Paulo historic skyscraper, modern pastel lavender and periwinkle high rises. A large round mango-yellow sun, a couple subtle wispy lavender clouds, a few tiny birds. At street level small rounded trees, palms and bushes in turquoise and dark jungle green. Clean, playful, art-directed Brazilian graphic design, limited palette, crisp geometric simplified vector shapes with a subtle print grain, highly crafted architecture, minimal line work. Strong lively purple #6537ED accents and very dark navy details. No full sky backdrop, genuinely transparent everywhere outside silhouettes and between clouds. Horizontal baseline along the bottom, skyline tapering gracefully to both sides. Entire composition including the train, trees and bridges fits inside canvas without cutting off the sides, no large surrounding margin. No words, no writing, no logos, no lettering, no symbols, no map pins, no signs, no people, no border, no mockup.
